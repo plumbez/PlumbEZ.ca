@@ -4,45 +4,414 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PLUMB EZ | Plumbing Services</title>
+  <meta name="description" content="PLUMB EZ provides residential and commercial plumbing services across the Greater Toronto Area. Over 15 years of experience.">
+  <title>PLUMB EZ | Plumbing Made Easy</title>
+
   <style>
-    body {
-      font-family: Arial, sans-serif;
+    * {
+      box-sizing: border-box;
       margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
       color: #222;
-      text-align: center;
+      line-height: 1.6;
       background: #fff;
     }
-    header {
-      background: #f5f5f5;
-      padding: 45px 20px;
+
+    :root {
+      --red: #d71920;
+      --dark: #171717;
+      --light: #f5f5f5;
     }
-    h1 { font-size: 42px; margin-bottom: 10px; }
-    .accent { color: #c62828; }
-    main { padding: 35px 20px; }
-    .contact {
-      background: #222;
+
+    header {
+      background: white;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      border-bottom: 3px solid var(--red);
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--dark);
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--red);
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: var(--red);
+    }
+
+    .hero {
+      min-height: 540px;
+      display: flex;
+      align-items: center;
+      padding: 75px 8%;
       color: white;
-      padding: 30px 20px;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.88), rgba(0,0,0,.45)),
+        url("https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+    }
+
+    .hero-content {
+      max-width: 650px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 68px);
+      line-height: 1.1;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 span {
+      color: #ff343b;
+    }
+
+    .hero h2 {
+      font-size: 25px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 28px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--red);
+      color: white;
+      padding: 13px 25px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 5px 8px 5px 0;
+    }
+
+    .button:hover {
+      background: #aa1117;
+    }
+
+    section {
+      padding: 75px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 34px;
+      margin-bottom: 15px;
+      color: var(--dark);
+    }
+
+    .section-title span {
+      color: var(--red);
+    }
+
+    .section-intro {
+      text-align: center;
+      max-width: 750px;
+      margin: 0 auto 35px;
+      color: #555;
+    }
+
+    .about {
+      text-align: center;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .about p {
+      font-size: 18px;
+    }
+
+    .experience {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 38px 15px;
+    }
+
+    .experience strong {
+      color: #ff343b;
+      font-size: 38px;
+      display: block;
+    }
+
+    .services {
+      background: var(--light);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .service-card {
+      background: white;
+      padding: 27px 20px;
+      border-radius: 7px;
+      border-bottom: 4px solid var(--red);
+      box-shadow: 0 3px 12px rgba(0,0,0,.06);
+    }
+
+    .service-card h3 {
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    .service-card p {
+      color: #555;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      max-width: 1000px;
+      margin: 35px auto 0;
+      text-align: center;
+    }
+
+    .why-card {
+      padding: 20px;
+    }
+
+    .why-card h3 {
+      color: var(--red);
+      margin-bottom: 8px;
+    }
+
+    .photo-section {
+      padding: 0;
+      height: 340px;
+      background:
+        linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.25)),
+        url("https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+    }
+
+    .service-area {
+      background: var(--light);
+      text-align: center;
+    }
+
+    .service-area p {
+      font-size: 19px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .contact {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+    }
+
+    .contact .section-title {
+      color: white;
+    }
+
+    .contact p {
+      margin: 10px 0;
+      font-size: 18px;
+    }
+
+    .contact a:not(.button) {
+      color: white;
+      text-decoration: none;
+    }
+
+    footer {
+      background: #090909;
+      color: #ccc;
+      text-align: center;
+      padding: 22px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .hero {
+        min-height: 470px;
+        padding: 55px 7%;
+      }
+
+      section {
+        padding: 55px 7%;
+      }
     }
   </style>
 </head>
+
 <body>
+
   <header>
-    <h1><span class="accent">PLUMB</span> EZ</h1>
-    <p>Plumbing Services</p>
+    <div class="logo">PLUMB <span>EZ</span></div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#why-us">Why Choose Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
   <main>
-    <h2>Welcome to PLUMB EZ</h2>
-    <p>Reliable plumbing services. Making plumbing easy.</p>
-    <p>Contact us to learn more about our services.</p>
+    <div class="hero">
+      <div class="hero-content">
+        <h1>PLUMB <span>EZ</span></h1>
+        <h2>Plumbing Made Easy.</h2>
+        <p>Reliable residential and commercial plumbing services across the Greater Toronto Area.</p>
+        <p>Whatever your plumbing needs, PLUMB EZ is here to help. Reach out today!</p>
+        <a class="button" href="tel:6472279598">Call 647-227-9598</a>
+        <a class="button" href="#contact">Contact Us</a>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="about">
+        <h2 class="section-title">About <span>PLUMB EZ</span></h2>
+        <p>With over 15 years of plumbing experience, PLUMB EZ is committed to providing dependable plumbing services and quality workmanship. From everyday repairs to larger plumbing projects, we take pride in helping homeowners and businesses across the GTA with all their plumbing needs.</p>
+      </div>
+    </section>
+
+    <div class="experience">
+      <strong>15+ Years</strong>
+      of Plumbing Experience
+    </div>
+
+    <section class="services" id="services">
+      <h2 class="section-title">Our <span>Services</span></h2>
+      <p class="section-intro">From small repairs to larger plumbing projects, we're here to help with your residential and commercial plumbing needs.</p>
+
+      <div class="service-grid">
+        <div class="service-card">
+          <h3>Residential Plumbing</h3>
+          <p>Plumbing services and repairs for your home.</p>
+        </div>
+
+        <div class="service-card">
+          <h3>Commercial Plumbing</h3>
+          <p>Plumbing services for commercial properties and businesses.</p>
+        </div>
+
+        <div class="service-card">
+          <h3>Drain Cleaning</h3>
+          <p>Help with clogged and slow-running drains.</p>
+        </div>
+
+        <div class="service-card">
+          <h3>Leak Repairs</h3>
+          <p>Finding and repairing plumbing leaks.</p>
+        </div>
+
+        <div class="service-card">
+          <h3>Faucet & Toilet Repairs</h3>
+          <p>Repairs and replacements for faucets and toilets.</p>
+        </div>
+
+        <div class="service-card">
+          <h3>Water Heater Installation</h3>
+          <p>Water heater installation services.</p>
+        </div>
+
+        <div class="service-card">
+          <h3>Emergency Plumbing</h3>
+          <p>Help with unexpected plumbing problems.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="why-us">
+      <h2 class="section-title">Why Choose <span>PLUMB EZ?</span></h2>
+      <p class="section-intro">We believe in making your plumbing experience as straightforward as possible.</p>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <h3>Experience</h3>
+          <p>Over 15 years of plumbing experience.</p>
+        </div>
+
+        <div class="why-card">
+          <h3>Quality Workmanship</h3>
+          <p>Care and attention to detail in every project.</p>
+        </div>
+
+        <div class="why-card">
+          <h3>Residential & Commercial</h3>
+          <p>Plumbing services for homes and businesses.</p>
+        </div>
+
+        <div class="why-card">
+          <h3>Customer Focused</h3>
+          <p>Friendly service and a straightforward approach to your plumbing needs.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="photo-section" role="img" aria-label="Professional plumbing work"></div>
+
+    <section class="service-area">
+      <h2 class="section-title">Our Service <span>Area</span></h2>
+      <p>PLUMB EZ proudly serves the Greater Toronto Area (GTA), helping homeowners and businesses with their plumbing needs.</p>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2 class="section-title">Get In <span>Touch</span></h2>
+      <p>Whatever your plumbing needs, PLUMB EZ is here to help.</p>
+      <p>Reach out today for reliable plumbing service across the GTA.</p>
+
+      <p><strong>Phone:</strong> <a href="tel:6472279598">647-227-9598</a></p>
+      <p><strong>Email:</strong> <a href="mailto:Michael@PlumbEZ.ca">Michael@PlumbEZ.ca</a></p>
+
+      <a class="button" href="tel:6472279598">Call Us Today</a>
+      <a class="button" href="mailto:Michael@PlumbEZ.ca?subject=PLUMB%20EZ%20Quote%20Request">Request a Quote</a>
+    </section>
   </main>
 
-  <section class="contact">
-    <h2>Contact Us</h2>
-    <p>Email: [Your business email]</p>
-    <p>Phone: [Your business phone]</p>
-  </section>
+  <footer>
+    <p>PLUMB EZ | Plumbing Made Easy.</p>
+    <p>Serving the Greater Toronto Area</p>
+    <p>&copy; 2026 PLUMB EZ. All Rights Reserved.</p>
+  </footer>
+
 </body>
 </html>
